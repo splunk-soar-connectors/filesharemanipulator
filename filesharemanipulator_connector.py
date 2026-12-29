@@ -57,7 +57,12 @@ class FileShareManipulatorConnector(BaseConnector):
         if response.status_code == [200, 204]:
             return RetVal(phantom.APP_SUCCESS, {})
 
-        return RetVal(action_result.set_status(phantom.APP_ERROR, "Empty response and no information in the header"), None)
+        return RetVal(
+            action_result.set_status(
+                phantom.APP_ERROR, "Empty response and no information in the header"
+            ),
+            None,
+        )
 
     def _process_html_response(self, response, action_result):
         status_code = response.status_code
@@ -85,14 +90,21 @@ class FileShareManipulatorConnector(BaseConnector):
             resp_json = r.json()
         except Exception as e:
             error_message = self._get_error_message_from_exception(e)
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Unable to parse JSON response. Error: {error_message}"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Unable to parse JSON response. Error: {error_message}"
+                ),
+                None,
+            )
 
         # Please specify the status codes here
         if 200 <= r.status_code < 399:
             return RetVal(phantom.APP_SUCCESS, resp_json)
 
         # You should process the error returned in the json
-        message = "Error from server. Status Code: {} Data from server: {}".format(r.status_code, r.text.replace("{", "{{").replace("}", "}}"))
+        message = "Error from server. Status Code: {} Data from server: {}".format(
+            r.status_code, r.text.replace("{", "{{").replace("}", "}}")
+        )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
@@ -166,7 +178,9 @@ class FileShareManipulatorConnector(BaseConnector):
         try:
             request_func = getattr(requests, method)
         except AttributeError:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json
+            )
 
         # Create a URL to connect to
         url = f"{self._base_url}{endpoint}"
@@ -180,7 +194,12 @@ class FileShareManipulatorConnector(BaseConnector):
             )
         except Exception as e:
             error_message = self._get_error_message_from_exception(e)
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. Details: {error_message}"), resp_json)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error Connecting to server. Details: {error_message}"
+                ),
+                resp_json,
+            )
 
         return self._process_response(r, action_result)
 
@@ -215,7 +234,9 @@ class FileShareManipulatorConnector(BaseConnector):
         try:
             client = SMBConnection(self._ip_address, self._ip_address)
             client.login(self._username, self._password, self._domain)
-            with tempfile.NamedTemporaryFile(dir=vault.Vault.get_vault_tmp_dir(), delete=False) as fh:
+            with tempfile.NamedTemporaryFile(
+                dir=vault.Vault.get_vault_tmp_dir(), delete=False
+            ) as fh:
                 vault_path = fh.name
                 client.getFile(share_name, "\\" + file_path, fh.write)
 
@@ -223,22 +244,30 @@ class FileShareManipulatorConnector(BaseConnector):
             if vault_path and os.path.exists(vault_path):
                 os.unlink(vault_path)
             error_message = self._get_error_message_from_exception(e)
-            return action_result.set_status(phantom.APP_ERROR, f"{'Error occurred while connection, Error: '}{error_message}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"{'Error occurred while connection, Error: '}{error_message}"
+            )
         finally:
             if client:
                 client.close()
 
         try:
-            succ, msg, vault_id = vault.vault_add(container=self._container_id, file_location=vault_path, file_name=file_name)
+            succ, msg, vault_id = vault.vault_add(
+                container=self._container_id, file_location=vault_path, file_name=file_name
+            )
         except Exception as e:
             error_message = self._get_error_message_from_exception(e)
-            return action_result.set_status(phantom.APP_ERROR, f"Error occurred while adding file to vault: {error_message}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Error occurred while adding file to vault: {error_message}"
+            )
         finally:
             if vault_path and os.path.exists(vault_path):
                 os.unlink(vault_path)
 
         if not succ:
-            return action_result.set_status(phantom.APP_ERROR, f"Error occurred while adding file to vault: {msg}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Error occurred while adding file to vault: {msg}"
+            )
 
         action_result.add_data({"vault_id": vault_id})
 
@@ -252,7 +281,9 @@ class FileShareManipulatorConnector(BaseConnector):
         self.save_progress(f"In action handler for: {self.get_action_identifier()}")
         action_result = self.add_action_result(ActionResult(dict(param)))
 
-        _, _, info = vault.vault_info(vault_id=vault_id, container_id=self._container_id, trace=True)
+        _, _, info = vault.vault_info(
+            vault_id=vault_id, container_id=self._container_id, trace=True
+        )
 
         try:
             client = SMBConnection(self._ip_address, self._ip_address)
@@ -264,7 +295,9 @@ class FileShareManipulatorConnector(BaseConnector):
 
         except Exception as e:
             error_message = self._get_error_message_from_exception(e)
-            return action_result.set_status(phantom.APP_ERROR, f"{'Error occurred while connection, Error: '}{error_message}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"{'Error occurred while connection, Error: '}{error_message}"
+            )
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
@@ -318,7 +351,9 @@ def main():
     argparser.add_argument("input_test_json", help="Input Test JSON file")
     argparser.add_argument("-u", "--username", help="username", required=False)
     argparser.add_argument("-p", "--password", help="password", required=False)
-    argparser.add_argument("-v", "--verify", action="store_true", help="verify", required=False, default=False)
+    argparser.add_argument(
+        "-v", "--verify", action="store_true", help="verify", required=False, default=False
+    )
 
     args = argparser.parse_args()
     session_id = None
@@ -349,7 +384,13 @@ def main():
             headers["Referer"] = login_url
 
             print("Logging into Platform to get the session id")
-            r2 = requests.post(login_url, verify=verify, data=data, headers=headers, timeout=FILESHAREMANIPULATOR_DEFAULT_TIMEOUT)
+            r2 = requests.post(
+                login_url,
+                verify=verify,
+                data=data,
+                headers=headers,
+                timeout=FILESHAREMANIPULATOR_DEFAULT_TIMEOUT,
+            )
             session_id = r2.cookies["sessionid"]
         except Exception as e:
             print("Unable to get session id from the platform. Error: " + str(e))

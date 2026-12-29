@@ -15,5 +15,7 @@
 
 FILESHAREMANIPULATOR_SUCCESS_TEST_CONNECTIVITY = "Test Connectivity Passed"
 FILESHAREMANIPULATOR_ERROR_TEST_CONNECTIVITY = "Test Connectivity Failed"
-FILESHAREMANIPULATOR_ERROR_MESSAGE_UNAVAILABLE = "Error message unavailable. Please check the asset configuration and|or action parameters"
+FILESHAREMANIPULATOR_ERROR_MESSAGE_UNAVAILABLE = (
+    "Error message unavailable. Please check the asset configuration and|or action parameters"
+)
 FILESHAREMANIPULATOR_DEFAULT_TIMEOUT = 30
