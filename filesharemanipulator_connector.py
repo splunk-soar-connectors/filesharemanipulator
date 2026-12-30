@@ -31,7 +31,7 @@ from phantom import vault
 from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
-from filesharemanipulator_consts import *
+import filesharemanipulator_consts as consts
 
 
 class RetVal(tuple):
@@ -149,7 +149,7 @@ class FileShareManipulatorConnector(BaseConnector):
         """
 
         error_code = None
-        error_message = FILESHAREMANIPULATOR_ERROR_MESSAGE_UNAVAILABLE
+        error_message = consts.FILESHAREMANIPULATOR_ERROR_MESSAGE_UNAVAILABLE
         self._dump_error_log(e)
         try:
             if hasattr(e, "args"):
@@ -211,11 +211,11 @@ class FileShareManipulatorConnector(BaseConnector):
             client.login(self._username, self._password, self._domain)
         except Exception as e:
             error_message = self._get_error_message_from_exception(e)
-            self.save_progress(FILESHAREMANIPULATOR_ERROR_TEST_CONNECTIVITY)
+            self.save_progress(consts.FILESHAREMANIPULATOR_ERROR_TEST_CONNECTIVITY)
             self.save_progress(f"error: {error_message}")
             return action_result.get_status()
 
-        self.save_progress(FILESHAREMANIPULATOR_SUCCESS_TEST_CONNECTIVITY)
+        self.save_progress(consts.FILESHAREMANIPULATOR_SUCCESS_TEST_CONNECTIVITY)
         return action_result.set_status(phantom.APP_SUCCESS)
 
     def _handle_get_file(self, param):
@@ -371,7 +371,9 @@ def main():
             login_url = BaseConnector._get_phantom_base_url() + "login"
 
             print("Accessing the Login page")
-            r = requests.get(login_url, verify=verify, timeout=FILESHAREMANIPULATOR_DEFAULT_TIMEOUT)
+            r = requests.get(
+                login_url, verify=verify, timeout=consts.FILESHAREMANIPULATOR_DEFAULT_TIMEOUT
+            )
             csrftoken = r.cookies["csrftoken"]
 
             data = dict()
@@ -389,7 +391,7 @@ def main():
                 verify=verify,
                 data=data,
                 headers=headers,
-                timeout=FILESHAREMANIPULATOR_DEFAULT_TIMEOUT,
+                timeout=consts.FILESHAREMANIPULATOR_DEFAULT_TIMEOUT,
             )
             session_id = r2.cookies["sessionid"]
         except Exception as e:
