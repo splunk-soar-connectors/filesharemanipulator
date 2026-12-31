@@ -17,8 +17,8 @@
         }
     ],
     "license": "Copyright (c) 2023-2026 Splunk Inc.",
-    "app_version": "1.1.0",
-    "utctime_updated": "2026-12-30T05:49:29.891717Z",
+    "app_version": "1.1.1",
+    "utctime_updated": "2026-12-31T04:32:16.837626Z",
     "package_name": "phantom_filesharemanipulator",
     "main_module": "filesharemanipulator_connector.py",
     "min_phantom_version": "7.0.0",
