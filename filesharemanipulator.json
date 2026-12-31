@@ -7,7 +7,7 @@
     "logo": "logo_filesharemanipulator.svg",
     "logo_dark": "logo_filesharemanipulator_dark.svg",
     "product_name": "Splunk",
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "fips_compliant": false,
     "product_version_regex": ".*",
     "publisher": "Splunk Community",
@@ -21,7 +21,7 @@
     "utctime_updated": "2026-12-30T05:49:29.891717Z",
     "package_name": "phantom_filesharemanipulator",
     "main_module": "filesharemanipulator_connector.py",
-    "min_phantom_version": "5.5.0",
+    "min_phantom_version": "7.0.0",
     "app_wizard_version": "1.0.0",
     "configuration": {
         "username": {
@@ -210,102 +210,6 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": [
-            {
-                "module": "blinker",
-                "input_file": "wheels/py3/blinker-1.9.0-py3-none-any.whl"
-            },
-            {
-                "module": "cffi",
-                "input_file": "wheels/py39/cffi-2.0.0-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
-                "input_file_aarch64": "wheels/py39/cffi-2.0.0-cp39-cp39-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl"
-            },
-            {
-                "module": "chardet",
-                "input_file": "wheels/py3/chardet-5.2.0-py3-none-any.whl"
-            },
-            {
-                "module": "click",
-                "input_file": "wheels/py3/click-8.1.8-py3-none-any.whl"
-            },
-            {
-                "module": "cryptography",
-                "input_file": "wheels/py39/cryptography-49.0.0-cp39-abi3-manylinux_2_28_x86_64.whl",
-                "input_file_aarch64": "wheels/py39/cryptography-49.0.0-cp39-abi3-manylinux_2_28_aarch64.whl"
-            },
-            {
-                "module": "dnspython",
-                "input_file": "wheels/py3/dnspython-2.7.0-py3-none-any.whl"
-            },
-            {
-                "module": "flask",
-                "input_file": "wheels/py3/flask-3.1.3-py3-none-any.whl"
-            },
-            {
-                "module": "future",
-                "input_file": "wheels/py3/future-1.0.0-py3-none-any.whl"
-            },
-            {
-                "module": "impacket",
-                "input_file": "wheels/py3/impacket-0.10.0-py3-none-any.whl"
-            },
-            {
-                "module": "importlib_metadata",
-                "input_file": "wheels/py3/importlib_metadata-8.7.1-py3-none-any.whl"
-            },
-            {
-                "module": "itsdangerous",
-                "input_file": "wheels/py3/itsdangerous-2.2.0-py3-none-any.whl"
-            },
-            {
-                "module": "jinja2",
-                "input_file": "wheels/py3/jinja2-3.1.6-py3-none-any.whl"
-            },
-            {
-                "module": "ldap3",
-                "input_file": "wheels/shared/ldap3-2.9.1-py2.py3-none-any.whl"
-            },
-            {
-                "module": "ldapdomaindump",
-                "input_file": "wheels/py3/ldapdomaindump-0.10.0-py3-none-any.whl"
-            },
-            {
-                "module": "markupsafe",
-                "input_file": "wheels/py39/markupsafe-3.0.3-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
-                "input_file_aarch64": "wheels/py39/markupsafe-3.0.3-cp39-cp39-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl"
-            },
-            {
-                "module": "pyasn1",
-                "input_file": "wheels/py3/pyasn1-0.6.4-py3-none-any.whl"
-            },
-            {
-                "module": "pycparser",
-                "input_file": "wheels/py3/pycparser-2.23-py3-none-any.whl"
-            },
-            {
-                "module": "pycryptodomex",
-                "input_file": "wheels/py3/pycryptodomex-3.23.0-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
-                "input_file_aarch64": "wheels/py3/pycryptodomex-3.23.0-cp37-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl"
-            },
-            {
-                "module": "pyopenssl",
-                "input_file": "wheels/py3/pyopenssl-26.3.0-py3-none-any.whl"
-            },
-            {
-                "module": "typing_extensions",
-                "input_file": "wheels/py3/typing_extensions-4.16.0-py3-none-any.whl"
-            },
-            {
-                "module": "werkzeug",
-                "input_file": "wheels/py3/werkzeug-3.1.8-py3-none-any.whl"
-            },
-            {
-                "module": "zipp",
-                "input_file": "wheels/py3/zipp-3.23.1-py3-none-any.whl"
-            }
-        ]
-    },
     "pip313_dependencies": {
         "wheel": [
             {

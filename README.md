@@ -4,7 +4,7 @@ Publisher: Splunk Community <br>
 Connector Version: 1.1.0 <br>
 Product Vendor: Splunk <br>
 Product Name: Splunk <br>
-Minimum Product Version: 5.5.0
+Minimum Product Version: 7.0.0
 
 File share manipulator is an application that has the ability to manipulate files on a specific server
 
