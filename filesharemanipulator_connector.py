@@ -1,4 +1,4 @@
-# File: filesharemanipulator_connector.py
+# This source file is filesharemanipulator_connector.py.
 #
 # Copyright (c) 2023-2026 Splunk Inc.
 #
@@ -188,7 +188,6 @@ class FileShareManipulatorConnector(BaseConnector):
         try:
             r = request_func(
                 url,
-                # auth=(username, password),  # basic authentication
                 verify=config.get("verify_server_cert", False),
                 **kwargs,
             )

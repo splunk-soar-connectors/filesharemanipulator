@@ -1,4 +1,4 @@
-# File: filesharemanipulator_consts.py
+# This source file is filesharemanipulator_consts.py.
 #
 # Copyright (c) 2023-2026 Splunk Inc.
 #
